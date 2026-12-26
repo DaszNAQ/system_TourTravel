@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f7f8f5" />
+  <title>Đi Đó Đi Đây — Khám phá chuyến đi của bạn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="extras.css" />
+</head>
+
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Đi Đó Đi Đây trang chủ"><span class="brand-mark">đi</span><span>Đi Đó Đi
+        Đây<span class="brand-dot">.</span></span></a>
+    <nav class="main-nav" aria-label="Điều hướng chính">
+      <a class="active" href="#tours">Khám phá</a><a href="#tours" data-category="Biển đảo">Biển đảo</a><a href="#tours"
+        data-category="Núi rừng">Núi rừng</a><a href="#tours" data-category="Văn hóa">Văn hóa</a>
+    </nav>
+    <div class="top-actions"><button class="icon-button" aria-label="Tìm kiếm" id="mobile-search">⌕</button><button
+        class="account-button" id="my-trips">Chuyến đi của tôi <span class="user-avatar">A</span></button><button
+        class="menu-button" id="menu-toggle" aria-label="Mở menu">☰</button></div>
+  </header>
+  <main id="home">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> ĐI ĐỂ THẤY THÊM</div>
+        <h1>Chuyến đi hay<br>đang <em>chờ bạn.</em></h1>
+        <p>Từ một ngày trốn phố đến hành trình thật xa — tìm điều khiến bạn muốn xách ba lô lên.</p>
+      </div>
+      <div class="hero-photo" role="img" aria-label="Thung lũng ruộng bậc thang vùng cao">
+        <div class="photo-glow"></div>
+        <div class="photo-label"><span class="photo-pin">⌖</span><span><b>Y Tý, Lào Cai</b><small>Việt Nam · 2.200
+              m</small></span></div><span class="photo-counter">01 <i>/ 04</i></span>
+        <div class="float-note"><span class="note-sun">✳</span><span><small>ĐIỂM ĐẾN ĐANG ĐƯỢC YÊU THÍCH</small><b>Biển
+              mây đầu ngày</b></span><span class="note-arrow">↗</span></div>
+        <div class="orbit-dot"></div>
+      </div>
+      <div class="search-wrap">
+        <form class="search-panel" id="search-form"><label class="search-field destination-field"><span
+              class="field-icon">⌖</span><span><small>BẠN MUỐN ĐI ĐÂU?</small><input id="destination" type="search"
+                placeholder="Điểm đến, hoạt động..." autocomplete="off"></span></label><label class="search-field"><span
+              class="field-icon">▦</span><span><small>THỜI GIAN</small><input id="travel-date"
+                type="date"></span></label><label class="search-field"><span class="field-icon">♙</span><span><small>SỐ
+                NGƯỜI</small><select id="traveler-count">
+                <option value="">Chọn số khách</option>
+                <option>1 khách</option>
+                <option selected>2 khách</option>
+                <option>3 khách</option>
+                <option>4 khách</option>
+                <option>5+ khách</option>
+              </select></span></label><button class="search-submit" type="submit">Tìm chuyến đi <span>↗</span></button>
+        </form>
+      </div>
+    </section>
+    <section class="content-section" id="tours">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span> CHỌN THEO CẢM HỨNG</div>
+          <h2>Đi đâu cũng <em>đáng nhớ.</em></h2>
+        </div><a class="text-link" href="#all-tours">Xem tất cả chuyến đi <span>↗</span></a>
+      </div>
+      <div class="category-row" id="category-row"><button class="category-chip selected" data-filter="Tất cả">Tất cả
+          <span>12</span></button><button class="category-chip" data-filter="Biển đảo">Biển đảo
+          <span>04</span></button><button class="category-chip" data-filter="Núi rừng">Núi rừng
+          <span>05</span></button><button class="category-chip" data-filter="Văn hóa">Văn hóa <span>03</span></button>
+        <div class="sort-control"><span>↕</span><select id="sort-select" aria-label="Sắp xếp">
+            <option value="recommended">Gợi ý cho bạn</option>
+            <option value="price-asc">Giá thấp đến cao</option>
+            <option value="rating">Đánh giá cao nhất</option>
+          </select></div>
+      </div>
+      <div class="tour-grid" id="tour-grid"></div>
+      <div class="empty-state hidden" id="empty-state"><span>⌕</span>
+        <h3>Chưa tìm thấy chuyến đi phù hợp</h3>
+        <p>Thử đổi điểm đến hoặc chọn một chủ đề khác nhé.</p><button class="outline-button" id="clear-search">Xóa bộ
+          lọc</button>
+      </div>
+    </section>
+    <section class="promise-band">
+      <div class="promise-intro">
+        <div class="eyebrow"><span class="eyebrow-line"></span> ĐI CÙNG Đi Đó Đi Đây</div>
+        <h2>Đi chơi, cứ<br><em>để tụi mình lo.</em></h2>
+      </div>
+      <div class="promise-item"><span class="promise-icon">✳</span><b>Chọn lọc có gu</b>
+        <p>Mỗi chuyến đi đều được chọn kỹ bởi người mê xê dịch.</p>
+      </div>
+      <div class="promise-item"><span class="promise-icon">↗</span><b>Giá rõ từ đầu</b>
+        <p>Thấy gì, trả nấy. Chính sách minh bạch trước khi đặt.</p>
+      </div>
+      <div class="promise-item"><span class="promise-icon">♡</span><b>Có người đồng hành</b>
+        <p>Tụi mình luôn ở đây nếu bạn cần hỗ trợ trước và trong chuyến đi.</p>
+      </div>
+    </section>
+    <section class="newsletter">
+      <div><span class="eyebrow">THƯ TỪ NHỮNG MIỀN XA</span>
+        <h2>Một chút cảm hứng,<br><em>gửi vào hộp thư.</em></h2>
+      </div>
+      <form id="newsletter-form"><input type="email" placeholder="Email của bạn" required><button type="submit">Đăng ký
+          <span>↗</span></button></form>
+    </section>
+  </main>
+  <footer><a class="brand" href="#home"><span class="brand-mark">đi</span><span>Đi Đó Đi Đây<span
+          class="brand-dot">.</span></span></a>
+    <p>Đi để thấy thêm. © 2026 Đi Đó Đi Đây Travel</p>
+    <div><a href="#tours">Chuyến đi</a><a href="#support">Hỗ trợ</a><a href="#policy">Điều khoản</a><a href="#admin"
+        id="admin-link">Quản trị</a></div>
+  </footer>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="modal-backdrop hidden" id="modal-backdrop">
+    <section class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button
+        class="modal-close" id="modal-close" aria-label="Đóng">×</button>
+      <div id="modal-content"></div>
+    </section>
+  </div>
+  <script src="app.js"></script>
+</body>
+
+</html>
